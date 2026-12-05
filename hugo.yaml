@@ -45,19 +45,43 @@ params:
   logo:
     src: /images/logo.png
 
-  # "Edit page" button in the topbar -> ${FilePath} is the lesson file in docs/
-  editURL: https://github.com/livialima/linuxupskillchallenge/edit/main/docs/${FilePath}
+  # Used by the "Suggest a correction" topbar button and by the sidebar footer
+  # ("View lesson source", license link). The topbar button opens this repo's
+  # correction-request issue template instead of GitHub's file editor, because
+  # editing a file there only works for people with push access - see
+  # layouts/partials/topbar/element/editbutton.html.
+  repoURL: https://github.com/livialima/linuxupskillchallenge
 
   # Link to /01/ instead of /01/index.html
   disableExplicitIndexURLs: true
   disableLandingPageButton: true
 
-  # The sidebar below replaces mkdocs.yml's nav: Home -> Start Here -> Lessons -> What Now?
-  # No `main: true` here on purpose: it enlarges the entries, and the lesson titles
-  # then wrap onto two lines instead of fitting the menu column as they did before.
+  # No copy button next to `inline code`. Lessons use backticks for command
+  # names, file paths and sample output alike, so the button was as often
+  # useless as useful; anything worth copying belongs in a fenced code block,
+  # which keeps its own copy button.
+  disableInlineCopyToClipBoard: true
+
+  # Theme switcher belongs at the top of the sidebar, right under the search
+  # box, where it is visible without scrolling; the lesson list is long.
+  # Reconfiguring any of these areas resets it, so each one is stated in full.
+  sidebarheadermenus:
+    - type: divider
+    - type: custom
+      identifier: headercontrols
+      elements:
+        - type: variantswitcher
+
+  # This menu replaces mkdocs.yml's nav: Home -> Start Here -> Lessons -> What Now?
+  # No `main: true` here on purpose: it enlarges the entries, and the lesson
+  # titles then wrap onto two lines instead of fitting the menu column as before.
   sidebarmenus:
     - type: menu
       identifier: sidebar
+
+  # Nothing left to show at the bottom of the menu: the variant switcher moved
+  # above the lesson list and the theme's own credit line is overridden.
+  sidebarfootermenus: []
 
 # Sidebar navigation. Labels come from each page's front matter title (the same
 # titles mkdocs.yml used), so ordering is set here and the Day 0 provider guides

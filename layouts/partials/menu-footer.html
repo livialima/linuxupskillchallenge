@@ -4,7 +4,7 @@
   source, the social links and the license note. It lives in the sidebar so the
   lesson column stays clean, especially on pages with a comment thread.
 */ -}}
-{{- $repo := "https://github.com/livialima/linuxupskillchallenge" }}
+{{- $repo := site.Params.repoURL | default "https://github.com/livialima/linuxupskillchallenge" }}
 {{- $social := slice
   (dict "icon" "fa-brands fa-discord"  "url" "https://discord.gg/linux-upskill-challenge-682046666928685068" "label" "discord chat")
   (dict "icon" "fa-brands fa-youtube"  "url" "https://www.youtube.com/@livia2lima/search?query=linux%20upskill%20challenge" "label" "complimentary videos")

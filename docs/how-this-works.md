@@ -78,7 +78,7 @@ Of course, you’re perfectly entitled to use a local VM, a Raspberry Pi or even
 
 ### But what if I don't have a credit card (or don't want to use one) to setup an AWS/Azure/GCP server?
 
-Please read [Day 0 - Creating Your Own Local Server](https://linuxupskillchallenge.org/00-Local-Server). There are other options of cloud providers and different payment options. But if none of them works for you, try creating your own local VM.
+Please read [Day 0 - Creating Your Own Local Server](00-Local-Server). There are other options of cloud providers and different payment options. But if none of them works for you, try creating your own local VM.
 
 ### But what if I don’t want to use a cloud provider? I have a server/VM at home.
 
@@ -94,7 +94,7 @@ But if you really want to know the logic behind it, please also consider 3 thing
 2. Each cloud provider has their own documentation, support and big enough user base to answer most of the questions a first-timer has. They are popular enough to have hundreds of YouTube videos and other materials available addressing the most basic setup problems, and a lot of it is designed to be simple and easy to understand. That's not the reality for when you want to create your own local server or VM. The community exists, yes, but the documentation is usually drier and a little bit more niche.
 3. If you want the full sysadmin experience, you will need to work on a remote server. That's just a fact. You can try to emulate that feeling inside the secure walls of your local network with your safe little VM, but the providers suggested here have enough failsafe methods in place to let you play with a VM without burning your credits overnight. Cloud horror stories usually involve services/products not covered in the challenge. This is not mission critical. You can always turn off your VM when you're not using it.
 
-**TL;DR**: This is a course focused on Linux. Spending more time debating the details of _where to run it_ instead of _how to use it_ deviates from the purpose of this course. [Day 0](https://linuxupskillchallenge.org/00/) is here to guide you in those first steps, and it will never be complete, so use it at your own discretion.
+**TL;DR**: This is a course focused on Linux. Spending more time debating the details of _where to run it_ instead of _how to use it_ deviates from the purpose of this course. [Day 0](00/) is here to guide you in those first steps, and it will never be complete, so use it at your own discretion.
 
 ### Why Ubuntu, can I use another distro?
 
