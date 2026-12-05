@@ -1,0 +1,16 @@
+/* Luc branding, dark: the same teal, lightened for contrast on a dark background. */
+@import "theme-relearn-dark.css";
+
+:root {
+  --PRIMARY-color: rgba( 77, 182, 172, 1 );       /* teal 300 */
+  --PRIMARY-HOVER-color: rgba( 128, 203, 196, 1 );/* teal 200 */
+  --SECONDARY-color: rgba( 77, 208, 197, 1 );     /* body links */
+  --SECONDARY-HOVER-color: rgba( 128, 203, 196, 1 );
+  --ACCENT-color: rgba( 0, 105, 92, 1 );          /* search highlight */
+  --ACCENT-HOVER-color: rgba( 0, 121, 107, 1 );
+  --MENU-SECTION-ACTIVE-CATEGORY-color: rgba( 128, 203, 196, 1 );
+
+  --MAIN-font: "Ubuntu", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  --MAIN-TITLES-font: "Ubuntu", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  --CODE-font: "Ubuntu Mono", "Consolas", menlo, monospace;
+}

@@ -1,4 +1,8 @@
 ---
+title: "Day 0 - Creating Your Own Server in the Cloud (but cheaper)"
+hidden: true
+disableNextPrev: true
+weight: 1005
 comments: true
 ---
 # Day 0 - Creating Your Own Server in the Cloud (but cheaper)

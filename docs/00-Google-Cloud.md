@@ -1,4 +1,8 @@
 ---
+title: "Day 0 - Creating Your Own Server - with Google Cloud Platform Free Tier"
+hidden: true
+disableNextPrev: true
+weight: 1002
 comments: true
 ---
 # Day 0 - Creating Your Own Server - with Google Cloud Platform Free Tier

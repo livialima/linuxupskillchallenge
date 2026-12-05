@@ -1,4 +1,8 @@
 ---
+title: "Day 0 - Creating Your Own Server - with Azure Free Credits"
+hidden: true
+disableNextPrev: true
+weight: 1001
 comments: true
 ---
 # Day 0 - Creating Your Own Server - with Azure Free Credits

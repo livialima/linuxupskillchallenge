@@ -6,6 +6,7 @@ extends: default
 ignore:
   - .env/
   - node_modules/
+  - themes/
   # TODO: Lint these files
   - .github/
-  - mkdocs.yml
+  - hugo.yaml

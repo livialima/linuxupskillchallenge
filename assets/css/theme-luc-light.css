@@ -1,0 +1,16 @@
+/* Luc branding, light: Relearn's light variant tinted with the site's Material teal. */
+@import "theme-relearn-light.css";
+
+:root {
+  --PRIMARY-color: rgba( 0, 150, 136, 1 );        /* teal 500 */
+  --PRIMARY-HOVER-color: rgba( 0, 121, 107, 1 );  /* teal 600 */
+  --SECONDARY-color: rgba( 0, 140, 127, 1 );      /* body links */
+  --SECONDARY-HOVER-color: rgba( 0, 105, 92, 1 );
+  --ACCENT-color: rgba( 178, 223, 219, 1 );       /* search highlight */
+  --ACCENT-HOVER-color: rgba( 128, 203, 196, 1 );
+  --MENU-SECTION-ACTIVE-CATEGORY-color: rgba( 0, 150, 136, 1 );
+
+  --MAIN-font: "Ubuntu", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  --MAIN-TITLES-font: "Ubuntu", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  --CODE-font: "Ubuntu Mono", "Consolas", menlo, monospace;
+}

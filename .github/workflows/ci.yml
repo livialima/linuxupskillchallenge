@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: recursive
       - uses: actions/setup-python@v6
         with:
           python-version: 3.x
@@ -27,7 +29,9 @@ jobs:
 
   # TODO: Deploy to dev site for testing?
 
-  # Build and deploy the site
+  # Build the site with Hugo and publish it to the gh-pages branch.
+  # DigitalOcean App Platform serves the gh-pages branch, so pushing here is
+  # what updates https://linuxupskillchallenge.org - DO does no building.
   deploy:
     # Only deploy from master or main branches
     if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
@@ -36,19 +40,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-      - uses: actions/setup-python@v6
         with:
-          python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-      - uses: actions/cache@v4
+          submodules: recursive
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
         with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache
-          restore-keys: |
-            mkdocs-material-
-      - run: pip install mkdocs-material
-      - run: mkdocs gh-deploy --force
+          # Keep in sync with the version used locally (CONTRIBUTING.md) and with
+          # the minimum required by themes/hugo-theme-relearn (see its theme.toml).
+          hugo-version: '0.170.1'
+          # The Relearn theme ships plain CSS/JS, so Dart Sass is not needed.
+          extended: false
+      - name: Build
+        run: hugo --minify --gc
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          force_orphan: true

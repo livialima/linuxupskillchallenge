@@ -1,4 +1,8 @@
 ---
+title: "Day 0 - Creating Your Own Server - with AWS Free Tier"
+hidden: true
+disableNextPrev: true
+weight: 1000
 comments: true
 ---
 # Day 0 - Creating Your Own Server - with AWS Free Tier

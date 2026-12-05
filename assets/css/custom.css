@@ -1,0 +1,54 @@
+/* Site-specific styles that are not colours of a variant (see theme-luc-*.css). */
+
+/* Invisible anchor emitted next to a heading so old MkDocs fragment links
+   ( "#day-1-get-to-know-your-server" ) still land on the right place. */
+.luc-legacy-anchor {
+  display: block;
+  position: relative;
+  height: 0;
+  visibility: hidden;
+  scroll-margin-top: 6rem;
+}
+
+/* Page footer: copyright on the left, social icons on the right. */
+#R-body .luc-footer {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.75rem 2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--MAIN-TEXT-color) 20%, transparent);
+  font-size: 0.8rem;
+}
+
+#R-body .luc-footer p {
+  margin: 0 0 0.35rem;
+}
+
+#R-body .luc-footer a {
+  text-decoration: none;
+}
+
+#R-body .luc-footer-social {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+#R-body .luc-footer-social a {
+  color: var(--SECONDARY-color);
+}
+
+#R-body .luc-footer-social a:hover,
+#R-body .luc-footer-social a:focus {
+  color: var(--SECONDARY-HOVER-color);
+}
+
+@media print {
+  #R-body .luc-footer {
+    border-top: 0;
+  }
+}

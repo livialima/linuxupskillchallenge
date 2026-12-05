@@ -1,4 +1,8 @@
 ---
+title: "Day 0 - Creating Your Own Local Server"
+hidden: true
+disableNextPrev: true
+weight: 1003
 comments: true
 ---
 # Day 0 - Creating Your Own Local Server

@@ -1,0 +1,173 @@
+---
+# hugo.yaml - Linux Upskill Challenge
+# Site is built with Hugo + the Hugo Relearn Theme (see themes/hugo-theme-relearn).
+# GitHub Actions builds this site and publishes the result to the gh-pages branch,
+# which is the branch DigitalOcean App Platform serves. See .github/workflows/ci.yml
+
+# Project information
+baseURL: https://linuxupskillchallenge.org/
+title: Linux Upskill Challenge
+enableGitInfo: false
+
+# Content lives in docs/ so the lesson links in README.md keep working
+contentDir: docs
+theme: hugo-theme-relearn
+
+# MkDocs used directory URLs (/01/), and mixed-case paths (/00-VPS-big/).
+# Hugo lowercases URLs by default, so keep the original casing to preserve URLs.
+disablePathToLower: true
+
+# No tags/categories, and no RSS feed: the course has no update cadence to subscribe to.
+disableKinds: [taxonomy, term, RSS]
+
+# The lessons are plain Markdown. Raw HTML is passed through, which is how the
+# site has always rendered the handful of inline <sup>/<...> snippets.
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    codeFences: true
+    lineNumbers: false
+    lineNumbersInTable: false
+    noClasses: false
+
+params:
+  author:
+    name: Livia Lima
+
+  # Light/dark switch: the first variant is the default, like MkDocs Material had.
+  themeVariant:
+    - luc-light
+    - luc-dark
+  themeVariantPrint: luc-light
+
+  logo:
+    src: /images/logo.png
+
+  # "Edit page" button in the topbar -> ${FilePath} is the lesson file in docs/
+  editURL: https://github.com/livialima/linuxupskillchallenge/edit/main/docs/${FilePath}
+
+  # Link to /01/ instead of /01/index.html
+  disableExplicitIndexURLs: true
+  disableLandingPageButton: true
+
+  # The sidebar below replaces mkdocs.yml's nav: Home -> Start Here -> Lessons -> What Now?
+  sidebarmenus:
+    - type: menu
+      identifier: sidebar
+      main: true
+
+# Sidebar navigation. Labels come from each page's front matter title (the same
+# titles mkdocs.yml used), so ordering is set here and the Day 0 provider guides
+# stay out of the menu (they carry hidden: true in their front matter).
+menu:
+  sidebar:
+    - name: Home
+      identifier: home
+      pageRef: /
+      weight: 10
+
+    - name: Start Here
+      identifier: start-here
+      weight: 20
+    - name: How this works
+      parent: start-here
+      pageRef: /how-this-works
+      weight: 1
+    - name: Get Your Own Server
+      parent: start-here
+      pageRef: /00
+      weight: 2
+
+    - name: Lessons
+      identifier: lessons
+      weight: 30
+    - name: Day 1 - Get to know your server
+      parent: lessons
+      pageRef: /01
+      weight: 1
+    - name: Day 2 - Basic navigation
+      parent: lessons
+      pageRef: /02
+      weight: 2
+    - name: Day 3 - Power trip!
+      parent: lessons
+      pageRef: /03
+      weight: 3
+    - name: Day 4 - Installing software, exploring the file structure
+      parent: lessons
+      pageRef: /04
+      weight: 4
+    - name: Day 5 - More or less
+      parent: lessons
+      pageRef: /05
+      weight: 5
+    - name: Day 6 - Editing with "vim"
+      parent: lessons
+      pageRef: /06
+      weight: 6
+    - name: Day 7 - The server and its services
+      parent: lessons
+      pageRef: /07
+      weight: 7
+    - name: Day 8 - The infamous "grep" and other text processors
+      parent: lessons
+      pageRef: /08
+      weight: 8
+    - name: Day 9 - Diving into networking
+      parent: lessons
+      pageRef: /09
+      weight: 9
+    - name: Day 10 - Scheduling tasks
+      parent: lessons
+      pageRef: /10
+      weight: 10
+    - name: Day 11 - Finding things
+      parent: lessons
+      pageRef: /11
+      weight: 11
+    - name: Day 12 - Transferring files
+      parent: lessons
+      pageRef: /12
+      weight: 12
+    - name: Day 13 - Users and Groups
+      parent: lessons
+      pageRef: /13
+      weight: 13
+    - name: Day 14 - Who has permission?
+      parent: lessons
+      pageRef: /14
+      weight: 14
+    - name: Day 15 - Deeper into repositories
+      parent: lessons
+      pageRef: /15
+      weight: 15
+    - name: Day 16 - Archiving and compressing
+      parent: lessons
+      pageRef: /16
+      weight: 16
+    - name: Day 17 - Build from the source
+      parent: lessons
+      pageRef: /17
+      weight: 17
+    - name: Day 18 - Log rotation
+      parent: lessons
+      pageRef: /18
+      weight: 18
+    - name: Day 19 - Inodes, symlinks and other shortcuts
+      parent: lessons
+      pageRef: /19
+      weight: 19
+    - name: Day 20 - Scripting
+      parent: lessons
+      pageRef: /20
+      weight: 20
+
+    - name: What Now?
+      identifier: what-now
+      weight: 40
+    - name: Day 21 - What's next?
+      parent: what-now
+      pageRef: /21
+      weight: 1

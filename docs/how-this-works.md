@@ -1,3 +1,7 @@
+---
+title: "How this works"
+weight: 5
+---
 # You should probably read this first: how it works and FAQ
 
 ## RESOURCES

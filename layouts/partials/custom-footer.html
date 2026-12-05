@@ -1,0 +1,27 @@
+{{- /* Page footer: license/copyright, the "view source" link and the social links. */}}
+{{- $repo := "https://github.com/livialima/linuxupskillchallenge" }}
+{{- $social := slice
+  (dict "icon" "fa-brands fa-discord"  "url" "https://discord.gg/linux-upskill-challenge-682046666928685068" "label" "discord chat")
+  (dict "icon" "fa-brands fa-youtube"  "url" "https://www.youtube.com/@livia2lima/search?query=linux%20upskill%20challenge" "label" "complimentary videos")
+  (dict "icon" "fa-brands fa-linkedin" "url" "https://www.linkedin.com/in/livialima/" "label" "livialima @linkedin")
+  (dict "icon" "fa-brands fa-github"   "url" "https://github.com/livialima" "label" "livialima @github")
+  (dict "icon" "fa-brands fa-mastodon" "url" "https://fosstodon.org/@livialima" "label" "livialima @fosstodon")
+}}
+<footer class="luc-footer">
+  <div class="luc-footer-copyright">
+    <p>Copyright &copy; 2012-2019 Steve Brorens (@snori74)<br>
+      Open Source since 2020 under the terms of the Creative Commons Attribution 4.0
+      International License (CC BY 4.0).
+    </p>
+    {{- with .File }}
+    <p class="luc-footer-source">
+      <a href="{{ $repo }}/blob/main/docs/{{ .Path }}"><i class="fa-solid fa-file-code" aria-hidden="true"></i> View source</a>
+    </p>
+    {{- end }}
+  </div>
+  <div class="luc-footer-social">
+    {{- range $social }}
+    <a href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label }}" rel="external"><i class="{{ .icon }}" aria-hidden="true"></i></a>
+    {{- end }}
+  </div>
+</footer>
