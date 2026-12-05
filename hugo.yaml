@@ -53,10 +53,11 @@ params:
   disableLandingPageButton: true
 
   # The sidebar below replaces mkdocs.yml's nav: Home -> Start Here -> Lessons -> What Now?
+  # No `main: true` here on purpose: it enlarges the entries, and the lesson titles
+  # then wrap onto two lines instead of fitting the menu column as they did before.
   sidebarmenus:
     - type: menu
       identifier: sidebar
-      main: true
 
 # Sidebar navigation. Labels come from each page's front matter title (the same
 # titles mkdocs.yml used), so ordering is set here and the Day 0 provider guides

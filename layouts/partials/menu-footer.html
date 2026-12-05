@@ -1,1 +1,33 @@
-{{- /* Replace the theme's "Built with Hugo" line; the sidebar stays uncluttered. */}}
+{{- /*
+  Sidebar footer (the theme's #R-footer slot): replaces the "Built with Hugo"
+  line, and carries what used to sit in the page footer - a link to the lesson's
+  source, the social links and the license note. It lives in the sidebar so the
+  lesson column stays clean, especially on pages with a comment thread.
+*/ -}}
+{{- $repo := "https://github.com/livialima/linuxupskillchallenge" }}
+{{- $social := slice
+  (dict "icon" "fa-brands fa-discord"  "url" "https://discord.gg/linux-upskill-challenge-682046666928685068" "label" "discord chat")
+  (dict "icon" "fa-brands fa-youtube"  "url" "https://www.youtube.com/@livia2lima/search?query=linux%20upskill%20challenge" "label" "complimentary videos")
+  (dict "icon" "fa-brands fa-linkedin" "url" "https://www.linkedin.com/in/livialima/" "label" "livialima @linkedin")
+  (dict "icon" "fa-brands fa-github"   "url" "https://github.com/livialima" "label" "livialima @github")
+  (dict "icon" "fa-brands fa-mastodon" "url" "https://fosstodon.org/@livialima" "label" "livialima @fosstodon")
+}}
+<div class="luc-sidebar-footer">
+  <div class="luc-social">
+    {{- range $social }}
+    <a href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label }}" rel="external"><i class="{{ .icon }}" aria-hidden="true"></i></a>
+    {{- end }}
+  </div>
+
+  {{- with .File }}
+  <a class="luc-source-link" href="{{ $repo }}/blob/main/docs/{{ .Path }}" rel="external">
+    <i class="fa-solid fa-file-code" aria-hidden="true"></i> View lesson source
+  </a>
+  {{- end }}
+
+  <p class="luc-copyright">
+    Copyright &copy; 2012-2019 Steve Brorens (@snori74)<br>
+    Open Source since 2020 under the terms of the
+    <a href="{{ $repo }}/blob/main/LICENSE" rel="external">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.
+  </p>
+</div>
