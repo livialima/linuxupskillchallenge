@@ -1,0 +1,25 @@
+{{- /*
+  Same markup as themes/hugo-theme-relearn/layouts/_default/_markup/render-heading.html,
+  with one addition: MkDocs' slugifier collapsed runs of hyphens, so "Day 1 -
+  Get to know your server" got the id "day-1-get-to-know-your-server" while Hugo
+  generates "day-1---get-to-know-your-server". Emit the old id as an empty anchor
+  too, so deep links published over the years (and the daily Discord posts) keep
+  landing on the right heading.
+*/ -}}
+{{- $legacy := .Anchor | replaceRE "-{2,}" "-" | replaceRE "-$" "" }}
+{{- if and $legacy (ne $legacy .Anchor) }}<span id="{{ $legacy }}" class="luc-legacy-anchor" aria-hidden="true"></span>{{ end -}}
+<h{{ .Level }} id="{{ .Anchor }}" {{- with .Attributes.class }} class="{{ . }}" {{- end }}>
+{{- .Text }}
+{{- $enableAnchorCopy := not (eq site.Params.disableAnchorCopy true) }}
+{{- $enableAnchorScrolling := not (eq site.Params.disableAnchorScrolling true) }}
+{{- if or $enableAnchorCopy $enableAnchorScrolling }}
+{{- partial "shortcodes/button.html" (dict
+  "page" .Page
+  "class" (print "anchor" (cond $enableAnchorCopy " copyanchor" "") (cond $enableAnchorScrolling " scrollanchor" ""))
+  "type" "button"
+  "borderless" true
+  "style" "link"
+  "icon" "fa-fw fas fa-link fa-lg"
+  "hint" (cond $enableAnchorCopy (T "Copy-link-to-clipboard") "")
+)}}
+{{- end }}</h{{ .Level }}>

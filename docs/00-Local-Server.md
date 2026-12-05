@@ -1,13 +1,17 @@
 ---
+title: "Day 0 - Creating Your Own Local Server"
+hidden: true
+disableNextPrev: true
+weight: 1003
 comments: true
 ---
 # Day 0 - Creating Your Own Local Server
 
-Refer to [Day 0 - Get Your Own Server](https://linuxupskillchallenge.org/00) to review your options:
+Refer to [Day 0 - Get Your Own Server](00) to review your options:
 
-* [In a Local Server/VM](https://linuxupskillchallenge.org/00-Local-Server)
-* [In the Cloud (with providers like DigitalOcean, Linode and Vultr)](https://linuxupskillchallenge.org/00-VPS-small)
-* [In the Cloud (with providers like AWS, Azure and Google Cloud)](https://linuxupskillchallenge.org/00-VPS-big)
+* [In a Local Server/VM](00-Local-Server)
+* [In the Cloud (with providers like DigitalOcean, Linode and Vultr)](00-VPS-small)
+* [In the Cloud (with providers like AWS, Azure and Google Cloud)](00-VPS-big)
 
 **TIP**: check out the walk-though in the [complementary video](https://www.youtube.com/live/_-6UYOjRIVQ?t=643s). This video covers a lot of possible setups (local server with VirtualBox, AWS, Digital Ocean, Azure, Linode, Google Cloud, Vultr and Oracle Cloud).
 
@@ -165,4 +169,4 @@ Or click on _Force Shutdown_
 * [Run Linux in a Docker container](https://hudsonmendes.medium.com/docker-have-a-ubuntu-development-machine-within-seconds-from-windows-or-mac-fd2f30a338e4)
 
 
-**Now you are ready to start the challenge. [Day 1](https://linuxupskillchallenge.org/01), let's go!**
+**Now you are ready to start the challenge. [Day 1](01), let's go!**

@@ -1,0 +1,75 @@
+{{- /*
+  Giscus discussions, rendered inside the article (this partial is the theme's
+  slot at the end of <article>) rather than through custom-comments.html: the
+  theme prints custom-comments *outside* #R-main, which is the scroll container,
+  so the panel would sit as a fixed strip under a separately scrolling article.
+
+  `data-mapping="pathname"` keys each thread to the page path (/01/, /00-VPS-big/,
+  ...), which is why the migration kept every existing URL: the discussions
+  collected since 2020 stay attached to their lesson.
+
+  The panel is height-capped and scrolls internally by default, with a toggle
+  that gives the discussion the whole page when readers want it.
+*/ -}}
+{{- if .Params.comments }}
+<section class="luc-comments" id="comments">
+  <div class="luc-comments-head">
+    <h2 class="luc-comments-title" id="__comments">
+      <i class="fa-regular fa-comments" aria-hidden="true"></i> Comments
+    </h2>
+    <button class="luc-comments-toggle" type="button" aria-expanded="false" aria-controls="luc-comments-body">
+      Expand
+    </button>
+  </div>
+
+  <div class="luc-comments-body" id="luc-comments-body">
+    <script src="https://giscus.app/client.js"
+            data-repo="livialima/linuxupskillchallenge"
+            data-repo-id="MDEwOlJlcG9zaXRvcnkzMzg4MTk2ODI="
+            data-category="General"
+            data-category-id="MDE4OkRpc2N1c3Npb25DYXRlZ29yeTMyNjM2MjIz"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="preferred_color_scheme"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var panel = document.querySelector('.luc-comments');
+    if (!panel) { return; }
+
+    // expand / collapse the discussion in place
+    var toggle = panel.querySelector('.luc-comments-toggle');
+    toggle.addEventListener('click', function () {
+      var expanded = panel.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      toggle.textContent = expanded ? 'Collapse' : 'Expand';
+    });
+
+    // follow the Relearn colour variant, like the old MkDocs palette listener did
+    var themeFor = function (variant) {
+      return variant && variant.indexOf('dark') >= 0 ? 'transparent_dark' : 'light';
+    };
+    var apply = function (variant) {
+      var frame = panel.querySelector('.giscus-frame');
+      if (!frame) { return; }
+      frame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: themeFor(variant) } } },
+        'https://giscus.app'
+      );
+    };
+    document.addEventListener('themeVariantLoaded', function (event) {
+      apply(event.detail && event.detail.variant);
+    });
+  })();
+</script>
+{{- end }}

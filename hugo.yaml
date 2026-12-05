@@ -1,0 +1,198 @@
+---
+# hugo.yaml - Linux Upskill Challenge
+# Site is built with Hugo + the Hugo Relearn Theme (see themes/hugo-theme-relearn).
+# GitHub Actions builds this site and publishes the result to the gh-pages branch,
+# which is the branch DigitalOcean App Platform serves. See .github/workflows/ci.yml
+
+# Project information
+baseURL: https://linuxupskillchallenge.org/
+title: Linux Upskill Challenge
+enableGitInfo: false
+
+# Content lives in docs/ so the lesson links in README.md keep working
+contentDir: docs
+theme: hugo-theme-relearn
+
+# MkDocs used directory URLs (/01/), and mixed-case paths (/00-VPS-big/).
+# Hugo lowercases URLs by default, so keep the original casing to preserve URLs.
+disablePathToLower: true
+
+# No tags/categories, and no RSS feed: the course has no update cadence to subscribe to.
+disableKinds: [taxonomy, term, RSS]
+
+# The lessons are plain Markdown. Raw HTML is passed through, which is how the
+# site has always rendered the handful of inline <sup>/<...> snippets.
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    codeFences: true
+    lineNumbers: false
+    lineNumbersInTable: false
+    noClasses: false
+
+params:
+  author:
+    name: Livia Lima
+
+  # Light/dark switch: the first variant is the default, like MkDocs Material had.
+  themeVariant:
+    - luc-light
+    - luc-dark
+  themeVariantPrint: luc-light
+
+  logo:
+    src: /images/logo.png
+
+  # Used by the "Suggest a correction" topbar button and by the sidebar footer
+  # ("View lesson source", license link). The topbar button opens this repo's
+  # correction-request issue template instead of GitHub's file editor, because
+  # editing a file there only works for people with push access - see
+  # layouts/partials/topbar/element/editbutton.html.
+  repoURL: https://github.com/livialima/linuxupskillchallenge
+
+  # Link to /01/ instead of /01/index.html
+  disableExplicitIndexURLs: true
+  disableLandingPageButton: true
+
+  # No copy button next to `inline code`. Lessons use backticks for command
+  # names, file paths and sample output alike, so the button was as often
+  # useless as useful; anything worth copying belongs in a fenced code block,
+  # which keeps its own copy button.
+  disableInlineCopyToClipBoard: true
+
+  # Theme switcher belongs at the top of the sidebar, right under the search
+  # box, where it is visible without scrolling; the lesson list is long.
+  # Reconfiguring any of these areas resets it, so each one is stated in full.
+  sidebarheadermenus:
+    - type: divider
+    - type: custom
+      identifier: headercontrols
+      elements:
+        - type: variantswitcher
+
+  # This menu replaces mkdocs.yml's nav: Home -> Start Here -> Lessons -> What Now?
+  # No `main: true` here on purpose: it enlarges the entries, and the lesson
+  # titles then wrap onto two lines instead of fitting the menu column as before.
+  sidebarmenus:
+    - type: menu
+      identifier: sidebar
+
+  # Nothing left to show at the bottom of the menu: the variant switcher moved
+  # above the lesson list and the theme's own credit line is overridden.
+  sidebarfootermenus: []
+
+# Sidebar navigation. Labels come from each page's front matter title (the same
+# titles mkdocs.yml used), so ordering is set here and the Day 0 provider guides
+# stay out of the menu (they carry hidden: true in their front matter).
+menu:
+  sidebar:
+    - name: Home
+      identifier: home
+      pageRef: /
+      weight: 10
+
+    - name: Start Here
+      identifier: start-here
+      weight: 20
+    - name: How this works
+      parent: start-here
+      pageRef: /how-this-works
+      weight: 1
+    - name: Get Your Own Server
+      parent: start-here
+      pageRef: /00
+      weight: 2
+
+    - name: Lessons
+      identifier: lessons
+      weight: 30
+    - name: Day 1 - Get to know your server
+      parent: lessons
+      pageRef: /01
+      weight: 1
+    - name: Day 2 - Basic navigation
+      parent: lessons
+      pageRef: /02
+      weight: 2
+    - name: Day 3 - Power trip!
+      parent: lessons
+      pageRef: /03
+      weight: 3
+    - name: Day 4 - Installing software, exploring the file structure
+      parent: lessons
+      pageRef: /04
+      weight: 4
+    - name: Day 5 - More or less
+      parent: lessons
+      pageRef: /05
+      weight: 5
+    - name: Day 6 - Editing with "vim"
+      parent: lessons
+      pageRef: /06
+      weight: 6
+    - name: Day 7 - The server and its services
+      parent: lessons
+      pageRef: /07
+      weight: 7
+    - name: Day 8 - The infamous "grep" and other text processors
+      parent: lessons
+      pageRef: /08
+      weight: 8
+    - name: Day 9 - Diving into networking
+      parent: lessons
+      pageRef: /09
+      weight: 9
+    - name: Day 10 - Scheduling tasks
+      parent: lessons
+      pageRef: /10
+      weight: 10
+    - name: Day 11 - Finding things
+      parent: lessons
+      pageRef: /11
+      weight: 11
+    - name: Day 12 - Transferring files
+      parent: lessons
+      pageRef: /12
+      weight: 12
+    - name: Day 13 - Users and Groups
+      parent: lessons
+      pageRef: /13
+      weight: 13
+    - name: Day 14 - Who has permission?
+      parent: lessons
+      pageRef: /14
+      weight: 14
+    - name: Day 15 - Deeper into repositories
+      parent: lessons
+      pageRef: /15
+      weight: 15
+    - name: Day 16 - Archiving and compressing
+      parent: lessons
+      pageRef: /16
+      weight: 16
+    - name: Day 17 - Build from the source
+      parent: lessons
+      pageRef: /17
+      weight: 17
+    - name: Day 18 - Log rotation
+      parent: lessons
+      pageRef: /18
+      weight: 18
+    - name: Day 19 - Inodes, symlinks and other shortcuts
+      parent: lessons
+      pageRef: /19
+      weight: 19
+    - name: Day 20 - Scripting
+      parent: lessons
+      pageRef: /20
+      weight: 20
+
+    - name: What Now?
+      identifier: what-now
+      weight: 40
+    - name: Day 21 - What's next?
+      parent: what-now
+      pageRef: /21
+      weight: 1

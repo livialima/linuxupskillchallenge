@@ -1,0 +1,58 @@
+{{- /*
+  Overrides themes/hugo-theme-relearn/layouts/partials/topbar/element/editbutton.html.
+
+  The theme's button opens GitHub's file editor, which a reader without push
+  access can only finish by forking - and a typo report should not need a pull
+  request. This button opens the repo's "Correction request" issue template
+  instead, prefilled with the lesson number, so anyone can use it.
+
+  The element keeps the theme's `topbar-button-edit` class deliberately: the
+  Ctrl+Alt+W shortcut in the theme's script looks that class up, so the
+  keyboard path now leads to the issue form too.
+*/ -}}
+{{- $element := partial "_relearn/topbarElementParams.gotmpl" (dict "context" . "type" "editbutton") }}
+{{- $onwidths := cond (isset $element "onwidths") $element.onwidths "area-more" }}
+{{- $onwidthm := cond (isset $element "onwidthm") $element.onwidthm "show" }}
+{{- $onwidthl := cond (isset $element "onwidthl") $element.onwidthl "show" }}
+{{- $titleonwidths := cond (isset $element "titleonwidths") $element.titleonwidths "hide" }}
+{{- $titleonwidthm := cond (isset $element "titleonwidthm") $element.titleonwidthm "hide" }}
+{{- $titleonwidthl := cond (isset $element "titleonwidthl") $element.titleonwidthl "hide" }}
+{{- with .page }}
+  {{- if and .File (not (hasPrefix .Path "/_relearn")) }}
+    {{- $repo := site.Params.repoURL | default "https://github.com/livialima/linuxupskillchallenge" }}
+    {{- /* Prefill only the lesson number, the way corrections are triaged.
+      The file name is the dependable marker (00.md, 06.md, 00-VPS-big.md, ...),
+      because the sidebar titles are not all "Day N - ...": 00.md is called
+      "Get Your Own Server". Pages with no day number (home, How this works)
+      fall back to their own title. */}}
+    {{- $num := findRE "^[0-9]{2}" .File.Path }}
+    {{- $day := "" }}
+    {{- if ge (len $num) 1 }}
+      {{- /* drop the padding zero, but keep the value for Day 0: `int` would
+        read "08" as an (invalid) octal number */}}
+      {{- $n := strings.TrimLeft "0" (index $num 0) }}
+      {{- $day = printf "Day %s" (cond (eq $n "") "0" $n) }}
+    {{- else }}
+      {{- $found := findRE "^Day [0-9]+" .Title }}
+      {{- if ge (len $found) 1 }}
+        {{- $day = index $found 0 }}
+      {{- end }}
+    {{- end }}
+    {{- $issueTitle := printf "%s - correction request" (default .Title $day) }}
+    {{- $href := printf "%s/issues/new?%s" $repo (querify "template" "correction_request.md" "title" $issueTitle) }}
+    {{- partial "topbar/func/button.html" (dict
+      "page" .
+      "class" "topbar-button-edit"
+      "href" $href
+      "icon" "comment-dots"
+      "onwidths" $onwidths
+      "onwidthm" $onwidthm
+      "onwidthl" $onwidthl
+      "titleonwidths" $titleonwidths
+      "titleonwidthm" $titleonwidthm
+      "titleonwidthl" $titleonwidthl
+      "title" "Suggest a correction"
+      "hint" "Suggest a correction (CTRL+ALT+w)"
+    ) }}
+  {{- end }}
+{{- end }}
